@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081b16">
+  <meta name="description" content="Análises de futebol, estatísticas, jogos do dia e prévias das principais partidas.">
+  <title>Futebol em Foco | Análises e Estatísticas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>⚽ Informação, números e contexto</span>
+      <span id="todayLabel">Futebol em Foco</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="Futebol em Foco - início">
+        <span class="brand-mark">FF</span>
+        <span>Futebol <b>em Foco</b><small>ANÁLISES & ESTATÍSTICAS</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav" id="mainNav">
+        <a class="active" href="#inicio">Início</a>
+        <a href="#jogos">Jogos</a>
+        <a href="#analises">Análises</a>
+        <a href="#campeonatos">Campeonatos</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dot"></span> LEITURA TÁTICA E ESTATÍSTICA</span>
+          <h1>O jogo vai além<br>do <span>placar.</span></h1>
+          <p>Análises pré-jogo, desempenho recente e números para entender melhor o futebol. Informação clara, sem promessas de resultados.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#analises">Ver análises <span>↗</span></a>
+            <a class="btn btn-outline" href="#jogos">Explorar jogos</a>
+          </div>
+          <div class="hero-note"><span>✓</span> Conteúdo informativo • Estatísticas contextualizadas</div>
+        </div>
+        <div class="hero-visual" aria-label="Ilustração de campo de futebol">
+          <div class="stadium-glow"></div>
+          <div class="pitch">
+            <div class="pitch-line halfway"></div><div class="center-circle"></div>
+            <div class="penalty-box left-box"></div><div class="penalty-box right-box"></div>
+            <div class="goal left-goal"></div><div class="goal right-goal"></div>
+            <span class="ball">⚽</span>
+          </div>
+          <div class="floating-card card-top"><span class="mini-icon">↗</span><span><b>Forma recente</b><small>Compare os últimos jogos</small></span></div>
+          <div class="floating-card card-bottom"><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i></span><span><b>Dados em contexto</b><small>Mais que um palpite</small></span></div>
+          <span class="hero-watermark">MATCH<br>INSIGHT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container ad-section" aria-label="Espaço publicitário">
+      <div class="ad-label">PUBLICIDADE</div>
+      <div class="ad-placeholder">
+        <!-- ADSTERRA: substitua este comentário pelo código do bloco de anúncio obtido no seu painel Adsterra. -->
+        <span class="ad-symbol">▧</span>
+        <div><b>Espaço para anúncio</b><small>Insira aqui o código Adsterra fornecido para este formato.</small></div>
+      </div>
+    </section>
+
+    <section class="section container" id="jogos">
+      <div class="section-heading">
+        <div><span class="eyebrow">ACOMPANHE</span><h2>Jogos em destaque</h2><p class="section-subtitle">Exemplos demonstrativos — atualize os dados antes de publicar.</p></div>
+        <a class="text-link" href="#campeonatos">Ver campeonatos <span>→</span></a>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filtrar jogos">
+        <button class="filter-btn selected" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="brasil">Brasil</button>
+        <button class="filter-btn" data-filter="europa">Europa</button>
+      </div>
+      <div class="match-grid" id="matchGrid">
+        <article class="match-card" data-region="brasil">
+          <div class="match-meta"><span>BRASIL • EXEMPLO</span><span class="status upcoming">PRÉ-JOGO</span></div>
+          <div class="teams">
+            <div class="team"><span class="team-badge green">PAL</span><b>Palmeiras</b></div>
+            <div class="match-time"><b>VS</b><small>A confirmar</small></div>
+            <div class="team"><span class="team-badge red">FLA</span><b>Flamengo</b></div>
+          </div>
+          <div class="match-footer"><span>Prévia estatística</span><a href="#analises">Analisar ↗</a></div>
+        </article>
+        <article class="match-card" data-region="europa">
+          <div class="match-meta"><span>EUROPA • EXEMPLO</span><span class="status upcoming">PRÉ-JOGO</span></div>
+          <div class="teams">
+            <div class="team"><span class="team-badge blue">RMA</span><b>Real Madrid</b></div>
+            <div class="match-time"><b>VS</b><small>A confirmar</small></div>
+            <div class="team"><span class="team-badge navy">MCI</span><b>Man. City</b></div>
+          </div>
+          <div class="match-footer"><span>Prévia estatística</span><a href="#analises">Analisar ↗</a></div>
+        </article>
+        <article class="match-card" data-region="brasil">
+          <div class="match-meta"><span>BRASIL • EXEMPLO</span><span class="status upcoming">PRÉ-JOGO</span></div>
+          <div class="teams">
+            <div class="team"><span class="team-badge black">COR</span><b>Corinthians</b></div>
+            <div class="match-time"><b>VS</b><small>A confirmar</small></div>
+            <div class="team"><span class="team-badge tricolor">GRE</span><b>Grêmio</b></div>
+          </div>
+          <div class="match-footer"><span>Prévia estatística</span><a href="#analises">Analisar ↗</a></div>
+        </article>
+      </div>
+      <p class="notice"><strong>Atenção:</strong> os confrontos acima são exemplos de layout, não uma agenda atualizada. Confirme datas, horários e jogos em uma fonte confiável antes de publicar.</p>
+    </section>
+
+    <section class="analysis-band" id="analises">
+      <div class="container">
+        <div class="section-heading light-heading">
+          <div><span class="eyebrow">CONTEÚDO EDITORIAL</span><h2>Análises que explicam o jogo</h2><p class="section-subtitle">Use dados verificados e explique as limitações de cada leitura.</p></div>
+        </div>
+        <div class="analysis-grid">
+          <article class="analysis-card">
+            <div class="analysis-art art-pitch"><span>01</span><div class="mini-pitch"><i></i><i></i><i></i></div></div>
+            <div class="analysis-content"><span class="category">GUIA DE ANÁLISE</span><h3>Como avaliar a forma recente de uma equipe</h3><p>Observe adversários, mando de campo, sequência de jogos e qualidade das chances — não apenas vitórias e derrotas.</p><a href="#sobre" class="text-link">Ler guia <span>→</span></a></div>
+          </article>
+          <article class="analysis-card">
+            <div class="analysis-art art-stats"><span>02</span><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="analysis-content"><span class="category">ESTATÍSTICAS</span><h3>O que os números de gols realmente mostram</h3><p>Compare gols marcados e sofridos com o contexto da competição e o tamanho da amostra.</p><a href="#sobre" class="text-link">Ler guia <span>→</span></a></div>
+          </article>
+          <article class="analysis-card">
+            <div class="analysis-art art-tactics"><span>03</span><div class="tactic-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="analysis-content"><span class="category">TÁTICA</span><h3>Mando de campo e estilos de jogo</h3><p>Entenda como pressão, transições e contexto do confronto podem afetar o desempenho.</p><a href="#sobre" class="text-link">Ler guia <span>→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container ad-section ad-section-bottom" aria-label="Espaço publicitário">
+      <div class="ad-label">PUBLICIDADE</div>
+      <div class="ad-placeholder">
+        <!-- ADSTERRA: insira um segundo código somente se tiver criado outro bloco de anúncio no painel. -->
+        <span class="ad-symbol">▧</span>
+        <div><b>Espaço publicitário secundário</b><small>Não cole o mesmo código várias vezes sem conferir as instruções da Adsterra.</small></div>
+      </div>
+    </section>
+
+    <section class="section container" id="campeonatos">
+      <div class="section-heading">
+        <div><span class="eyebrow">EXPLORE POR COMPETIÇÃO</span><h2>Campeonatos</h2><p class="section-subtitle">Crie páginas próprias para cada liga conforme o conteúdo crescer.</p></div>
+      </div>
+      <div class="league-grid">
+        <a class="league-card" href="#jogos"><span class="league-icon brazil-icon">BR</span><span><b>Futebol brasileiro</b><small>Séries e copas nacionais</small></span><span class="league-arrow">↗</span></a>
+        <a class="league-card" href="#jogos"><span class="league-icon ucl-icon">UCL</span><span><b>Champions League</b><small>Futebol europeu</small></span><span class="league-arrow">↗</span></a>
+        <a class="league-card" href="#jogos"><span class="league-icon premier-icon">PL</span><span><b>Premier League</b><small>Inglaterra</small></span><span class="league-arrow">↗</span></a>
+        <a class="league-card" href="#jogos"><span class="league-icon laliga-icon">LL</span><span><b>La Liga</b><small>Espanha</small></span><span class="league-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="newsletter-wrap">
+      <div class="container newsletter">
+        <div><span class="eyebrow">FUTEBOL EM FOCO</span><h2>Mais contexto. Melhor leitura do jogo.</h2><p>Acompanhe análises editoriais e estatísticas verificadas.</p></div>
+        <a href="#analises" class="btn btn-primary">Explorar conteúdo <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="sobre">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="brand" href="#inicio"><span class="brand-mark">FF</span><span>Futebol <b>em Foco</b><small>ANÁLISES & ESTATÍSTICAS</small></span></a><p>Informação esportiva com contexto, transparência e respeito ao jogo.</p></div>
+      <div><h4>Navegação</h4><a href="#jogos">Jogos</a><a href="#analises">Análises</a><a href="#campeonatos">Campeonatos</a></div>
+      <div><h4>Transparência</h4><a href="#politica">Política de privacidade</a><a href="#disclaimer">Aviso editorial</a><a href="#contato">Contato</a></div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Futebol em Foco. Todos os direitos reservados.</span>
+      <span id="disclaimer">Conteúdo informativo. Previsões não garantem resultados.</span>
+    </div>
+    <div class="container legal-note" id="politica"><b>Antes de publicar:</b> crie páginas reais de Política de Privacidade, contato e informações editoriais. Informe o uso de cookies/anúncios quando aplicável e cumpra as regras da Adsterra e a legislação de privacidade pertinente.</div>
+    <span id="contato" class="anchor-target"></span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
