@@ -90,6 +90,25 @@
     </div>
   </section>
 
+
+  <section class="section live-section" id="jogos-atualizados">
+    <div class="section-heading">
+      <div><span class="eyebrow">AGENDA ATUALIZADA</span><h2>Jogos brasileiros e internacionais</h2></div>
+      <span class="section-note">Dados da API de futebol</span>
+    </div>
+    <p id="matches-status" class="search-help" aria-live="polite">Carregando jogos…</p>
+    <div id="live-matches-list" class="card-grid"></div>
+  </section>
+
+  <section class="section live-section" id="live-news">
+    <div class="section-heading">
+      <div><span class="eyebrow">GIRO DO FUTEBOL</span><h2>Últimas notícias</h2></div>
+      <span class="section-note">Matérias das fontes originais</span>
+    </div>
+    <p id="news-status" class="search-help" aria-live="polite">Carregando notícias…</p>
+    <div id="live-news-list" class="article-list"></div>
+  </section>
+
   <section class="section analysis-section" id="analises">
     <div class="section-heading">
       <div><span class="eyebrow">LEITURA DO JOGO</span><h2>Análises e conteúdo</h2></div>
@@ -108,7 +127,7 @@
         <div><span class="card-tag">CULTURA DO FUTEBOL</span><h3>Por que os campeonatos movimentam os torcedores?</h3><p>Rivalidades, tradição e decisões fazem parte da emoção que envolve o futebol.</p></div>
       </article>
     </div>
-    <p class="notice">Os textos acima são conteúdos gerais. Os jogos, placares e notícias em tempo real não são fornecidos automaticamente nesta versão.</p>
+    <p class="notice">As análises são conteúdos editoriais. Consulte as seções de jogos e notícias para os dados publicados mais recentes.</p>
   </section>
 
   <section class="ad-section" aria-label="Publicidade">
@@ -163,5 +182,6 @@
   </div>
   <div class="footer-bottom"><span>© <span id="year"></span> Futebol em Foco</span><span>Feito para quem ama futebol.</span></div>
 </footer>
+  <script defer src="live-data.js"></script>
 </body>
 </html>

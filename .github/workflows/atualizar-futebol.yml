@@ -1,0 +1,46 @@
+name: Atualizar notícias e jogos
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update_data.py"
+      - ".github/workflows/atualizar-futebol.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados-futebol
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Buscar notícias e jogos
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python scripts/update_data.py
+
+      - name: Publicar dados atualizados
+        run: |
+          git add data/news.json data/matches.json
+          if git diff --cached --quiet; then
+            echo "Os dados não mudaram; nada para publicar."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Atualiza notícias e jogos"
+            git push
+          fi

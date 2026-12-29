@@ -115,3 +115,28 @@ button, input, textarea { font: inherit; }
   .article-card { grid-template-columns: 35px 1fr; gap: 12px; padding: 16px; }
   .page-main { padding-top: 36px; }
 }
+
+/* Conteúdo dinâmico de jogos e notícias */
+.live-section {
+  border-top: 1px solid var(--line);
+}
+.live-section .article-card,
+.live-section .content-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.live-section .article-card h3 {
+  overflow-wrap: anywhere;
+}
+.live-section a.text-link {
+  overflow-wrap: anywhere;
+}
+.live-section #live-matches-list {
+  align-items: stretch;
+}
+.live-section #live-news-list {
+  gap: 12px;
+}
+.live-section .notice {
+  padding: 12px 0;
+}

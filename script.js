@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const input = document.getElementById('site-search');
   const status = document.getElementById('search-status');
   if (form && input) {
-    const cards = Array.from(document.querySelectorAll('.searchable'));
     function search() {
+      const cards = Array.from(document.querySelectorAll('.searchable'));
       const query = input.value.trim().toLocaleLowerCase('pt-BR');
       let shown = 0;
       cards.forEach(function (card) {
@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('jogos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     input.addEventListener('input', search);
+    document.addEventListener('football-data-loaded', search);
   }
 
   const contactForm = document.getElementById('contact-form');
