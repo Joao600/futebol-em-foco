@@ -3,33 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08120f">
   <meta name="description" content="Entre em contato com o Futebol em Foco.">
   <title>Contato | Futebol em Foco</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <main class="container" style="max-width:800px;margin:40px auto;padding:20px;">
-    <a href="index.html">← Voltar ao Futebol em Foco</a>
-    <h1>Contato</h1>
-    <p>Tem dúvidas, sugestões ou encontrou algum erro em uma análise?
-    Entre em contato com o Futebol em Foco.</p>
-
-    <h2>E-mail</h2>
-    <p>Escreva para:
-      <a href="mailto:joaosilva07193@gmail.com">
-        joaosilva07193@gmail.com
-      </a>
-    </p>
-
-    <p>Substitua o endereço acima pelo seu e-mail real antes de publicar.</p>
-
-    <h2>Sobre o conteúdo</h2>
-    <p>As análises e estatísticas têm finalidade informativa.
-    Resultados esportivos não são garantidos.</p>
-
-    <footer style="margin-top:40px;">
-      <a href="privacidade.html">Política de Privacidade</a>
-    </footer>
-  </main>
+<header class="site-header"><div class="nav-wrap">
+  <a class="brand" href="index.html">⚽ Futebol <span>em Foco</span></a>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="nav-links"><a href="index.html">Início</a><a href="index.html#jogos">Jogos</a><a href="index.html#analises">Análises</a><a href="index.html#campeonatos">Campeonatos</a><a class="active" href="contato.html">Contato</a></nav>
+</div></header>
+<main>
+  <section class="ad-section" aria-label="Publicidade"><span class="ad-label">PUBLICIDADE</span><div class="ad-small">
+    <script>atOptions = {'key':'cc6f085873a6cca81327b12b875656c2','format':'iframe','height':50,'width':320,'params':{}};</script>
+    <script data-cfasync="false" src="https://czernik.org/22/cc6f085873a6cca81327b12b875656c2"></script>
+  </div></section>
+  <section class="page-main">
+    <span class="eyebrow">ESTAMOS À DISPOSIÇÃO</span><h1>Entre em contato</h1>
+    <div class="page-panel">
+      <p>Tem alguma sugestão, dúvida ou encontrou algo que precisa ser corrigido? Entre em contato com a equipe do Futebol em Foco.</p>
+      <h2>E-mail</h2>
+      <a class="contact-email" href="mailto:joaosilva07193@gmail.com">joaosilva07193@gmail.com</a>
+      <h2>Envie sua mensagem</h2>
+      <p>Preencha os campos abaixo. Seu aplicativo de e-mail será aberto com a mensagem pronta para enviar.</p>
+      <form class="contact-form" id="contact-form">
+        <label for="contact-name">Seu nome<input id="contact-name" name="name" required maxlength="100" autocomplete="name"></label>
+        <label for="contact-email">Seu e-mail<input id="contact-email" name="email" type="email" required maxlength="150" autocomplete="email"></label>
+        <label for="contact-message">Mensagem<textarea id="contact-message" name="message" required maxlength="4000"></textarea></label>
+        <button class="button-primary" type="submit">Preparar e-mail →</button>
+      </form>
+    </div>
+  </section>
+  <section class="ad-section" aria-label="Publicidade"><span class="ad-label">PUBLICIDADE</span><div class="ad-wide">
+    <script>atOptions = {'key':'2749cf54ca4dde90328374d1f8ab970b','format':'iframe','height':60,'width':468,'params':{}};</script>
+    <script data-cfasync="false" src="https://czernik.org/22/2749cf54ca4dde90328374d1f8ab970b"></script>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="footer-main"><a class="brand" href="index.html">⚽ Futebol <span>em Foco</span></a><p>Seu espaço para acompanhar e entender o futebol.</p><div class="footer-links"><a href="index.html">Início</a><a href="privacidade.html">Privacidade</a><a href="contato.html">Contato</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Futebol em Foco</span><span>Feito para quem ama futebol.</span></div></footer>
 </body>
 </html>

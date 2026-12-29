@@ -1,46 +1,64 @@
-const menuToggle = document.getElementById('menuToggle');
-const mainNav = document.getElementById('mainNav');
+document.addEventListener('DOMContentLoaded', function () {
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener('click', () => {
-    const open = mainNav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-    menuToggle.textContent = open ? '×' : '☰';
-  });
-
-  mainNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Abrir menu');
-      menuToggle.textContent = '☰';
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('nav-links');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? '✕' : '☰';
     });
-  });
-}
-
-// Filtros dos cards demonstrativos.
-const filterButtons = document.querySelectorAll('[data-filter]');
-const matchCards = document.querySelectorAll('.match-card');
-
-filterButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    filterButtons.forEach(item => item.classList.remove('selected'));
-    button.classList.add('selected');
-    const filter = button.dataset.filter;
-    matchCards.forEach(card => {
-      card.hidden = filter !== 'todos' && card.dataset.region !== filter;
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '☰';
+      });
     });
-  });
+  }
+
+  const form = document.getElementById('search-form');
+  const input = document.getElementById('site-search');
+  const status = document.getElementById('search-status');
+  if (form && input) {
+    const cards = Array.from(document.querySelectorAll('.searchable'));
+    function search() {
+      const query = input.value.trim().toLocaleLowerCase('pt-BR');
+      let shown = 0;
+      cards.forEach(function (card) {
+        const text = (card.innerText + ' ' + (card.dataset.search || '')).toLocaleLowerCase('pt-BR');
+        const match = !query || text.includes(query);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      if (status) {
+        status.textContent = !query
+          ? 'Pesquise nos conteúdos disponíveis nesta página.'
+          : shown
+            ? shown + (shown === 1 ? ' resultado encontrado.' : ' resultados encontrados.')
+            : 'Nenhum resultado encontrado. Tente outro termo.';
+      }
+    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      search();
+      document.getElementById('jogos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    input.addEventListener('input', search);
+  }
+
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const subject = encodeURIComponent('Contato pelo site Futebol em Foco');
+      const body = encodeURIComponent('Nome: ' + name + '\nE-mail: ' + email + '\n\nMensagem:\n' + message);
+      window.location.href = 'mailto:joaosilva07193@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  }
 });
-
-// Data local e ano no rodapé.
-const now = new Date();
-const todayLabel = document.getElementById('todayLabel');
-const year = document.getElementById('year');
-if (todayLabel) {
-  todayLabel.textContent = now.toLocaleDateString('pt-BR', {
-    weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
-  });
-}
-if (year) year.textContent = now.getFullYear();
