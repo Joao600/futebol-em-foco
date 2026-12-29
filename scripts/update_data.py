@@ -133,11 +133,11 @@ def update_news():
         print("Feeds com falha:", len(errors))
 
 def update_matches():
-    token = os.environ.get("FOOTBALL_DATA_TOKEN", "").strip()
+    token = os.environ.get("FOOTBALL_API_KEY", "").strip()
     path = DATA / "matches.json"
 
     if not token:
-        print("FOOTBALL_DATA_TOKEN não configurado.")
+        print("FOOTBALL_API_KEY não configurado.")
         if not path.exists():
             save_json("matches.json", {
                 "updatedAt": "",
@@ -151,30 +151,66 @@ def update_matches():
     date_to = today + timedelta(days=7)
 
     params = urllib.parse.urlencode({
-        "dateFrom": date_from.isoformat(),
-        "dateTo": date_to.isoformat()
+        "from": date_from.isoformat(),
+        "to": date_to.isoformat(),
+        "timezone": "America/Sao_Paulo"
     })
-    url = "https://api.football-data.org/v4/matches?" + params
+    url = "https://v3.football.api-sports.io/fixtures?" + params
 
     try:
-        raw = request(url, {"X-Auth-Token": token})
+        raw = request(url, {"x-apisports-key": token})
         result = json.loads(raw.decode("utf-8"))
+
+        if result.get("errors"):
+            raise RuntimeError(
+                "A API-Football retornou erros: " +
+                json.dumps(result["errors"], ensure_ascii=False)
+            )
+
         matches = []
 
-        for match in result.get("matches", []):
-            home = match.get("homeTeam") or {}
-            away = match.get("awayTeam") or {}
-            score = match.get("score") or {}
-            full = score.get("fullTime") or {}
+        status_map = {
+            "NS": "SCHEDULED",
+            "TBD": "TIMED",
+            "1H": "IN_PLAY",
+            "2H": "IN_PLAY",
+            "HT": "IN_PLAY",
+            "ET": "IN_PLAY",
+            "BT": "IN_PLAY",
+            "P": "IN_PLAY",
+            "LIVE": "IN_PLAY",
+            "FT": "FINISHED",
+            "AET": "FINISHED",
+            "PEN": "FINISHED",
+            "PST": "POSTPONED",
+            "CANC": "CANCELLED",
+            "ABD": "CANCELLED",
+            "SUSP": "SUSPENDED",
+            "INT": "IN_PLAY",
+            "WO": "FINISHED",
+            "AWD": "FINISHED"
+        }
+
+        for item in result.get("response", []):
+            fixture = item.get("fixture") or {}
+            teams = item.get("teams") or {}
+            home = teams.get("home") or {}
+            away = teams.get("away") or {}
+            league = item.get("league") or {}
+            goals = item.get("goals") or {}
+            status_info = fixture.get("status") or {}
 
             matches.append({
-                "competition": (match.get("competition") or {}).get("name", "Futebol"),
+                "competition": league.get("name", "Futebol"),
                 "home": home.get("name", "Mandante"),
                 "away": away.get("name", "Visitante"),
-                "utcDate": match.get("utcDate", ""),
-                "status": match.get("status", "SCHEDULED"),
-                "homeScore": full.get("home"),
-                "awayScore": full.get("away")
+                "utcDate": fixture.get("date", ""),
+                "status": status_map.get(
+                    status_info.get("short", ""),
+                    status_info.get("short", "SCHEDULED")
+                ),
+                "homeScore": goals.get("home"),
+                "awayScore": goals.get("away")
             })
 
         save_json("matches.json", {
@@ -185,14 +221,14 @@ def update_matches():
         print("Jogos salvos:", len(matches))
 
     except Exception as exc:
-        print("Falha ao consultar jogos:", exc)
+        print("Falha ao consultar API-Football:", exc)
         if not path.exists():
             save_json("matches.json", {
                 "updatedAt": "",
                 "items": [],
                 "message": "Não foi possível carregar os jogos."
             })
-        # Não apaga o último arquivo válido.
+        # Preserva o último arquivo válido em caso de falha.
 
 if __name__ == "__main__":
     update_news()
